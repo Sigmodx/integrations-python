@@ -1,0 +1,1 @@
+"""Semantic Kernel integration stub."""
