@@ -41,6 +41,69 @@ The handler:
 - Submits the decision to Sigmodx's append-only audit trail
 - Never blocks agent execution — errors are logged, not raised
 
+## LangGraph (Live)
+
+Two integration patterns — use whichever fits your graph structure.
+
+### Pattern 1: Stream event handler (recommended)
+
+Process events from `.astream_events()` to log all tool calls
+automatically.
+
+```python
+from sigmodx import SigmodxClient
+from sigmodx_integrations.langgraph import (
+    SigmodxLangGraphCallback,
+    LANGGRAPH_ANOMALY_CONFIG
+)
+
+client = SigmodxClient(api_key="...", agent_id="...")
+handler = SigmodxLangGraphCallback(
+    client=client,
+    config=LANGGRAPH_ANOMALY_CONFIG
+)
+
+# Process stream events
+async for event in graph.astream_events(inputs, version="v2"):
+    await handler.aprocess_event(event)
+
+# Or process synchronously
+for event in graph.stream(inputs):
+    handler.process_event(event)
+```
+
+### Pattern 2: Node decorator
+
+Wrap specific decision-making nodes directly.
+
+```python
+from sigmodx_integrations.langgraph import (
+    sigmodx_node,
+    LANGGRAPH_ANOMALY_CONFIG
+)
+
+@sigmodx_node(client=client, config=LANGGRAPH_ANOMALY_CONFIG)
+def analyze_transaction(state: dict) -> dict:
+    # your existing node logic
+    return {
+        "decision": "flag",
+        "rationale": "Amount 3x historical average.",
+        "anomaly_subtype": "unusual_amount",
+        "severity": "high",
+        "transaction_amount": state["amount"]
+    }
+
+graph.add_node("analyze_transaction", analyze_transaction)
+```
+
+### Installation
+
+```bash
+pip install "sigmodx-integrations[langgraph]"
+# or
+pip install sigmodx-integrations langgraph
+```
+
 ## Custom scenario mapping
 
 ```python
@@ -82,6 +145,7 @@ adapter.log(
 | Framework | Status |
 |-----------|--------|
 | LangChain | Live |
+| LangGraph | Live |
 | Universal adapter | Live |
 | AutoGen | Coming soon |
 | CrewAI | Coming soon |
