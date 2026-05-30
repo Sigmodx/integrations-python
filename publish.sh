@@ -22,8 +22,13 @@ if [[ ! -d .venv ]]; then
   python3 -m venv .venv
 fi
 .venv/bin/pip install -q build twine
+
+VERSION=$(.venv/bin/python -c "import re; print(re.search(r'(?m)^version\s*=\s*\"([^\"]+)\"', open('pyproject.toml').read()).group(1))")
+echo "Publishing sigmodx-integrations $VERSION"
+
+rm -rf dist
 .venv/bin/python -m build
 TWINE_USERNAME=__token__ TWINE_PASSWORD="$TWINE_PASSWORD" \
-  .venv/bin/twine upload --non-interactive dist/sigmodx_integrations-0.1.0*
+  .venv/bin/twine upload --non-interactive "dist/sigmodx_integrations-${VERSION}"*
 
 echo "Done. Verify: pip index versions sigmodx-integrations"
