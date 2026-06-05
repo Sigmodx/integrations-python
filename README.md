@@ -104,6 +104,85 @@ pip install "sigmodx-integrations[langgraph]"
 pip install sigmodx-integrations langgraph
 ```
 
+## CrewAI (Live)
+
+Two patterns: task-level callback or crew-level step callback.
+
+### Task callback (recommended for specific tasks)
+
+```python
+from crewai import Task
+from sigmodx import SigmodxClient
+from sigmodx_integrations.crewai import (
+    SigmodxTaskCallback,
+    CREWAI_ANOMALY_CONFIG
+)
+
+client = SigmodxClient(api_key="...", agent_id="...")
+sigmodx_callback = SigmodxTaskCallback(
+    client=client,
+    config=CREWAI_ANOMALY_CONFIG,
+    task_inputs={"txn_ref": "TXN-001", "amount": 5000}
+)
+
+task = Task(
+    description="Analyze transaction for anomalies",
+    agent=analyst_agent,
+    expected_output="flag/clear/escalate with rationale",
+    callback=sigmodx_callback
+)
+```
+
+### Step callback (all agent steps)
+
+```python
+from crewai import Crew
+from sigmodx_integrations.crewai import SigmodxStepCallback
+
+crew = Crew(
+    agents=[analyst, compliance],
+    tasks=[analysis_task, decision_task],
+    step_callback=SigmodxStepCallback(client=client,
+                                       config=CREWAI_ANOMALY_CONFIG)
+)
+```
+
+### Install
+
+```bash
+pip install "sigmodx-integrations[crewai]"
+```
+
+## OpenAI Agents SDK (Live)
+
+Implement RunHooks and pass to Runner.run().
+
+```python
+from agents import Agent, Runner
+from sigmodx import SigmodxClient
+from sigmodx_integrations.openai_agents import (
+    SigmodxRunHooks,
+    OPENAI_ANOMALY_CONFIG
+)
+
+client = SigmodxClient(api_key="...", agent_id="...")
+hooks = SigmodxRunHooks(client=client, config=OPENAI_ANOMALY_CONFIG)
+
+agent = Agent(
+    name="AnomalyDetector",
+    instructions="Detect financial anomalies.",
+    tools=[check_transaction, flag_anomaly]
+)
+
+result = await Runner.run(agent, "Check TXN-2026-4421", hooks=hooks)
+```
+
+### Install
+
+```bash
+pip install "sigmodx-integrations[openai-agents]"
+```
+
 ## Custom scenario mapping
 
 ```python
@@ -146,10 +225,10 @@ adapter.log(
 |-----------|--------|
 | LangChain | Live |
 | LangGraph | Live |
+| CrewAI | Live |
+| OpenAI Agents SDK | Live |
 | Universal adapter | Live |
-| AutoGen | Coming soon |
-| CrewAI | Coming soon |
-| OpenAI Agents SDK | Coming soon |
+| AutoGen / Microsoft Agent Framework | Coming soon |
 | Semantic Kernel | Coming soon |
 
 Request framework prioritization:

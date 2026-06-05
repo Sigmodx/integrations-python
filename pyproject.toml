@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "sigmodx-integrations"
-version = "0.2.0"
+version = "0.3.0"
 description = "Agent framework integrations for Sigmodx audit infrastructure"
 readme = "README.md"
 license = { text = "MIT" }
@@ -17,6 +17,8 @@ keywords = [
     "sigmodx",
     "langchain",
     "langgraph",
+    "crewai",
+    "openai-agents",
     "ai-agents",
     "audit",
     "compliance",
@@ -35,8 +37,15 @@ classifiers = [
 [project.optional-dependencies]
 langchain = ["langchain-core>=0.2.0"]
 langgraph = ["langgraph>=0.2.0", "langchain-core>=0.2.0"]
+crewai = ["crewai>=0.80.0"]
+openai-agents = ["openai-agents>=0.1.0"]
 dev = ["pytest>=8.0.0"]
-all = ["langchain-core>=0.2.0", "langgraph>=0.2.0"]
+all = [
+    "langchain-core>=0.2.0",
+    "langgraph>=0.2.0",
+    "crewai>=0.80.0",
+    "openai-agents>=0.1.0",
+]
 
 [project.urls]
 Homepage = "https://sigmodx.com"
