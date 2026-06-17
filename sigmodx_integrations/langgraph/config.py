@@ -36,3 +36,11 @@ LANGGRAPH_TRADE_CONFIG = ScenarioConfig(
         'trade_decision', 'order_decision', 'approve_order'
     ],
 )
+
+LANGGRAPH_FORECAST_CONFIG = ScenarioConfig(
+    scenario='forecast_generation',
+    filter_tools=[
+        'submit_forecast', 'revise_forecast', 'reject_forecast',
+        'forecast_decision', 'generate_forecast', 'update_forecast',
+    ],
+)

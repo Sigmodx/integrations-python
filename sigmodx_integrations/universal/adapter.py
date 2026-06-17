@@ -58,6 +58,20 @@ class SigmodxAdapter:
                     rationale=rationale,
                     **kwargs,
                 )
+            elif self.scenario == "trade_execution":
+                result = self.client.submit_trade_decision(
+                    decision_type=decision_type,
+                    input_hash=input_hash,
+                    rationale=rationale,
+                    **kwargs,
+                )
+            elif self.scenario == "forecast_generation":
+                result = self.client.submit_forecast_decision(
+                    decision_type=decision_type,
+                    input_hash=input_hash,
+                    rationale=rationale,
+                    **kwargs,
+                )
             else:
                 raise ValueError(f"Unknown scenario: {self.scenario}")
 

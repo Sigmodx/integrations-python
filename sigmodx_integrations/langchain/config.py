@@ -70,3 +70,27 @@ ANOMALY_DETECTION_CONFIG = ScenarioConfig(
         "monitor_payment",
     ],
 )
+
+TRADE_EXECUTION_CONFIG = ScenarioConfig(
+    scenario="trade_execution",
+    filter_tools=[
+        "execute_trade",
+        "reject_trade",
+        "flag_trade",
+        "trade_decision",
+        "order_decision",
+        "approve_order",
+    ],
+)
+
+FORECAST_GENERATION_CONFIG = ScenarioConfig(
+    scenario="forecast_generation",
+    filter_tools=[
+        "submit_forecast",
+        "revise_forecast",
+        "reject_forecast",
+        "forecast_decision",
+        "generate_forecast",
+        "update_forecast",
+    ],
+)

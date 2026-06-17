@@ -272,6 +272,18 @@ class SigmodxLangGraphCallback:
                 input_hash=input_hash,
                 rationale=rationale, **kwargs
             )
+        elif scenario == 'trade_execution':
+            self.client.submit_trade_decision(
+                decision_type=decision_type,
+                input_hash=input_hash,
+                rationale=rationale, **kwargs
+            )
+        elif scenario == 'forecast_generation':
+            self.client.submit_forecast_decision(
+                decision_type=decision_type,
+                input_hash=input_hash,
+                rationale=rationale, **kwargs
+            )
         else:
             raise ValueError(f"Unsupported scenario: {scenario}")
 

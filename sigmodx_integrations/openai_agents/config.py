@@ -30,3 +30,11 @@ OPENAI_TRADE_CONFIG = ScenarioConfig(
         'execute_trade', 'reject_trade', 'flag_trade', 'trade_decision',
     ],
 )
+
+OPENAI_FORECAST_CONFIG = ScenarioConfig(
+    scenario='forecast_generation',
+    filter_tools=[
+        'submit_forecast', 'revise_forecast', 'reject_forecast',
+        'forecast_decision', 'generate_forecast', 'update_forecast',
+    ],
+)

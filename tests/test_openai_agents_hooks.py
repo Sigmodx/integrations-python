@@ -45,6 +45,47 @@ def test_tool_end_logs_decision():
     client.submit_anomaly_decision.assert_called_once()
 
 
+def test_tool_end_logs_trade_decision():
+    client = make_client()
+    client.submit_trade_decision.return_value = MagicMock(
+        decision_event_id="trade-uuid"
+    )
+    from sigmodx_integrations.openai_agents.config import OPENAI_TRADE_CONFIG
+
+    hooks = SigmodxRunHooks(client=client, config=OPENAI_TRADE_CONFIG)
+    ctx = make_context("run-trade")
+    tool = make_tool("execute_trade", {"order_reference": "ORD-001"})
+
+    asyncio.run(hooks.on_tool_start(ctx, MagicMock(), tool))
+    asyncio.run(hooks.on_tool_end(
+        ctx, MagicMock(), tool,
+        '{"decision": "execute", '
+        '"rationale": "Order within pre-trade limits and approved by risk."}'
+    ))
+    client.submit_trade_decision.assert_called_once()
+
+
+def test_tool_end_logs_forecast_decision():
+    client = make_client()
+    client.submit_forecast_decision.return_value = MagicMock(
+        decision_event_id="forecast-uuid"
+    )
+    from sigmodx_integrations.openai_agents.config import OPENAI_FORECAST_CONFIG
+
+    hooks = SigmodxRunHooks(client=client, config=OPENAI_FORECAST_CONFIG)
+    ctx = make_context("run-forecast")
+    tool = make_tool("submit_forecast", {"forecast_period": "Q2-2026"})
+
+    asyncio.run(hooks.on_tool_start(ctx, MagicMock(), tool))
+    asyncio.run(hooks.on_tool_end(
+        ctx, MagicMock(), tool,
+        '{"decision": "submit", '
+        '"rationale": "Revenue forecast based on pipeline and seasonality.", '
+        '"forecast_type": "revenue", "forecast_period": "Q2-2026"}'
+    ))
+    client.submit_forecast_decision.assert_called_once()
+
+
 def test_filtered_tool_not_logged():
     client = make_client()
     hooks = SigmodxRunHooks(client=client, config=OPENAI_ANOMALY_CONFIG)

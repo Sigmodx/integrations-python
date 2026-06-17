@@ -46,11 +46,27 @@ def extract_decision_type(
             if any(w in output_lower for w in ("escalate", "hold", "review")):
                 return "escalate" if scenario == "invoice_approval" else "flag"
             return "approve"
+        if scenario == "trade_execution":
+            if any(w in output_lower for w in ("reject", "deny", "decline", "cancel")):
+                return "reject"
+            if any(w in output_lower for w in ("flag", "hold", "review", "escalat")):
+                return "flag"
+            if any(w in output_lower for w in ("execute", "executed", "fill", "order")):
+                return "execute"
+            return "flag"
+        if scenario == "forecast_generation":
+            if any(w in output_lower for w in ("reject", "deny", "decline")):
+                return "reject"
+            if any(w in output_lower for w in ("revise", "revision", "update", "amend")):
+                return "revise"
+            return "submit"
 
     defaults = {
         "invoice_approval": "approve",
         "gl_review": "approve",
         "anomaly_detection": "clear",
+        "trade_execution": "execute",
+        "forecast_generation": "submit",
     }
     return defaults.get(scenario, "flag")
 
@@ -131,6 +147,25 @@ def extract_metadata(output: Any, extractor=None) -> dict:
         "txn_ref": "transaction_reference",
         "transaction_amount": "transaction_amount",
         "entity_reference": "entity_reference",
+        "order_reference": "order_reference",
+        "instrument_symbol": "instrument_symbol",
+        "instrument_type": "instrument_type",
+        "side": "side",
+        "quantity": "quantity",
+        "price": "price",
+        "notional_amount": "notional_amount",
+        "notional_currency": "notional_currency",
+        "order_type": "order_type",
+        "execution_venue": "execution_venue",
+        "forecast_type": "forecast_type",
+        "forecast_period": "forecast_period",
+        "forecast_value": "forecast_value",
+        "forecast_currency": "forecast_currency",
+        "confidence_interval_low": "confidence_interval_low",
+        "confidence_interval_high": "confidence_interval_high",
+        "model_version": "model_version",
+        "is_material": "is_material",
+        "materiality_threshold": "materiality_threshold",
     }
 
     metadata = {}
